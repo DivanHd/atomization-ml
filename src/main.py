@@ -7,15 +7,26 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
-from .preprocessing import load_data, prepare_features, remove_outliers, split_and_scale
 from .models import get_model, needs_scaling
+from .preprocessing import load_data, prepare_features, remove_outliers, split_and_scale
 
 
 def parse_args():
     parser = argparse.ArgumentParser(description="ML Pipeline: Atomization Energy")
-    parser.add_argument("--model", type=str, default="GradientBoosting",
-                        choices=["LinearRegression", "Ridge", "Lasso",
-                                 "RandomForest", "GradientBoosting", "SVR", "KNN"])
+    parser.add_argument(
+        "--model",
+        type=str,
+        default="GradientBoosting",
+        choices=[
+            "LinearRegression",
+            "Ridge",
+            "Lasso",
+            "RandomForest",
+            "GradientBoosting",
+            "SVR",
+            "KNN",
+        ],
+    )
     parser.add_argument("--data", type=str, default="data/roboBohr.csv")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--output", type=str, default="results")
@@ -68,4 +79,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-#,kf ,kf
+# ,kf ,kf

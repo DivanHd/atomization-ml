@@ -1,0 +1,37 @@
+2026-12-05 13:32:48,562 | ERROR | atomization_ml | Ошибка выполнения ML-экспериментов
+Traceback (most recent call last):
+  File "/Users/mihailkulagin/Desktop/atomization-ml/src/experiment_runner.py", line 176, in main
+    results = run_all(config)
+              ^^^^^^^^^^^^^^^
+  File "/Users/mihailkulagin/Desktop/atomization-ml/src/experiment_runner.py", line 153, in run_all
+    mlflow.set_experiment(config["experiment_name"])
+  File "/Users/mihailkulagin/Desktop/atomization-ml/.venv/lib/python3.11/site-packages/mlflow/tracking/fluent.py", line 202, in set_experiment
+    client = TrackingServiceClient(_resolve_tracking_uri())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mihailkulagin/Desktop/atomization-ml/.venv/lib/python3.11/site-packages/mlflow/tracking/_tracking_service/client.py", line 98, in __init__
+    self.store
+  File "/Users/mihailkulagin/Desktop/atomization-ml/.venv/lib/python3.11/site-packages/mlflow/tracking/_tracking_service/client.py", line 102, in store
+    return utils._get_store(self.tracking_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mihailkulagin/Desktop/atomization-ml/.venv/lib/python3.11/site-packages/mlflow/tracking/_tracking_service/utils.py", line 266, in _get_store
+    return _tracking_store_registry.get_store(store_uri, artifact_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mihailkulagin/Desktop/atomization-ml/.venv/lib/python3.11/site-packages/mlflow/tracking/_tracking_service/registry.py", line 45, in get_store
+    return self._get_store_with_resolved_uri(resolved_store_uri, artifact_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mihailkulagin/Desktop/atomization-ml/.venv/lib/python3.11/site-packages/mlflow/tracking/_tracking_service/registry.py", line 56, in _get_store_with_resolved_uri
+    return builder(store_uri=resolved_store_uri, artifact_uri=artifact_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mihailkulagin/Desktop/atomization-ml/.venv/lib/python3.11/site-packages/mlflow/tracking/_tracking_service/utils.py", line 180, in _get_file_store
+    return FileStore(store_uri, store_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mihailkulagin/Desktop/atomization-ml/.venv/lib/python3.11/site-packages/mlflow/store/tracking/file_store.py", line 254, in __init__
+    raise MlflowException(
+mlflow.exceptions.MlflowException: The filesystem tracking backend (e.g., './mlruns') is in maintenance mode and will not receive further updates. Please migrate to a database backend (e.g., 'sqlite:///mlflow.db') to access the latest MLflow features. The `mlflow migrate-filestore` tool migrates your existing data losslessly. See https://mlflow.org/docs/latest/self-hosting/migrate-from-file-store for migration guidance. If the filesystem backend is required for your workflow, set `MLFLOW_ALLOW_FILE_STORE=true` to opt out of this exception.
+2026-12-05 13:34:09,355 | INFO | atomization_ml | Датасет загружен: 16242 строк, 1277 признаков
+2026-12-05 13:34:09,356 | WARNING | atomization_ml | Метод IQR удалил 144 выбросов целевой переменной
+2026-12-05 13:34:09,356 | INFO | atomization_ml | После фильтрации IQR осталось 16098 наблюдений
+2026-12-05 13:34:19,777 | INFO | atomization_ml | Эксперимент ridge_alpha_0_1 завершён: {'MAE': 0.5303470456950703, 'RMSE': 1.2770418866513917, 'R2': 0.8677264645163574}
+2026-12-05 13:34:25,041 | INFO | atomization_ml | Эксперимент ridge_alpha_1 завершён: {'MAE': 0.5019388363585959, 'RMSE': 0.8389084274040606, 'R2': 0.9429189712440892}
+2026-12-05 13:34:30,252 | INFO | atomization_ml | Эксперимент ridge_alpha_10 завершён: {'MAE': 0.4900205782966075, 'RMSE': 0.7372504025185639, 'R2': 0.9559148102958543}
+2026-12-05 13:34:30,256 | INFO | atomization_ml | Лучший эксперимент по MAE: ridge_alpha_10 (MAE=0.490021, RMSE=0.737250, R2=0.955915)

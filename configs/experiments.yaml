@@ -1,0 +1,31 @@
+# Конфигурация воспроизводимых экспериментов для Atomization ML.
+# Все три запуска используют одну выборку и отличаются alpha модели Ridge.
+random_seed: 42
+test_size: 0.2
+data_path: data/roboBohr.csv
+target_column: Eat
+experiment_name: atomization-roboBohr
+tracking_uri: sqlite:///mlflow.db
+output_dir: results
+
+experiments:
+  - name: ridge_alpha_0_1
+    model: Ridge
+    params:
+      alpha: 0.1
+      solver: auto
+      max_iter: 10000
+
+  - name: ridge_alpha_1
+    model: Ridge
+    params:
+      alpha: 1.0
+      solver: auto
+      max_iter: 10000
+
+  - name: ridge_alpha_10
+    model: Ridge
+    params:
+      alpha: 10.0
+      solver: auto
+      max_iter: 10000

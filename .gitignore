@@ -19,7 +19,6 @@ uv.lock
 *.swp
 
 # Данные и модели (тяжёлые файлы)
-data/*.csv
 models/*.pkl
 results/*
 
